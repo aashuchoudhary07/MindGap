@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Choose Subject</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css?v=11">
+
+</head>
+
+<body>
+
+<nav>
+
+    <a href="/dashboard"
+       class="nav-logo">
+
+        Mind<span>Gap</span>
+
+    </a>
+    <button id="theme-toggle" class="theme-btn">
+    🌙
+</button>
+
+    <span class="teacher-mode">
+        Concept Analysis
+    </span>
+
+    <a href="/dashboard">
+        Dashboard
+    </a>
+
+</nav>
+
+
+<div class="dashboard">
+
+    <h1>
+        Choose a Subject
+    </h1>
+
+    <p class="subtitle">
+        Select the subject you want MindGap to analyze.
+    </p>
+
+
+    <div class="subject-grid">
+
+        {% for subject in subjects %}
+
+        <a
+            href="/subject/{{ subject[0] }}/topics"
+            class="subject-card">
+
+            <span class="subject-icon">
+                MG
+            </span>
+
+            <h2>
+                {{ subject[1] }}
+            </h2>
+
+            <p>
+                Explore concept analysis
+            </p>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+
+const toggle=document.getElementById("theme-toggle");
+
+if(localStorage.getItem("theme")==="light"){
+
+    document.body.classList.add("light-mode");
+
+    toggle.innerHTML="☀️";
+
+}
+
+toggle.onclick=function(){
+
+    document.body.classList.toggle("light-mode");
+
+    if(document.body.classList.contains("light-mode")){
+
+        localStorage.setItem("theme","light");
+
+        toggle.innerHTML="☀️";
+
+    }
+
+    else{
+
+        localStorage.setItem("theme","dark");
+
+        toggle.innerHTML="🌙";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

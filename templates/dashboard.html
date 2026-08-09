@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MindGap Dashboard</title>
+
+    <link rel="stylesheet"
+      href="/static/style.css?v=4">
+</head>
+
+<body>
+
+<nav>
+
+    <a href="/dashboard"
+   class="nav-logo">
+
+    Mind<span>Gap</span>
+
+</a>
+    <button id="theme-toggle" class="theme-btn">
+    🌙
+</button>
+
+    <a href="/logout">
+        Logout
+    </a>
+
+</nav>
+
+
+<div class="dashboard">
+
+    <h1>
+        Hello {{ name }} 👋
+    </h1>
+
+    <p class="subtitle">
+        Let's find your hidden concept gaps.
+    </p>
+
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="cards">
+
+
+        <!-- UNDERSTANDING SCORE -->
+
+        <div class="card">
+
+            <h3>
+                Understanding Score
+            </h3>
+
+            <h2>
+
+                {% if understanding_score is none %}
+
+                    -- %
+
+                {% else %}
+
+                    {{ understanding_score }}%
+
+                {% endif %}
+
+            </h2>
+
+
+            <p>
+
+                {% if understanding_score is none %}
+
+                    Complete your first analysis
+
+                {% else %}
+
+                    Based on your concept analysis
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+        <!-- STRONG CONCEPTS -->
+
+        <div class="card">
+
+            <h3>
+                Strong Concepts
+            </h3>
+
+            <h2>
+                {{ strong_concepts }}
+            </h2>
+
+            <p>
+
+                {% if understanding_score is none %}
+
+                    No analysis available
+
+                {% else %}
+
+                    Concepts you understand well
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+        <!-- CONCEPT GAPS -->
+
+        <div class="card warning">
+
+            <h3>
+                Concept Gaps
+            </h3>
+
+            <h2>
+                {{ concept_gaps }}
+            </h2>
+
+            <p>
+
+                {% if understanding_score is none %}
+
+                    Let's discover them
+
+                {% elif concept_gaps == 0 %}
+
+                    No high confusion detected
+
+                {% else %}
+
+                    Concepts needing attention
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- START ANALYSIS -->
+
+    <div class="analysis-box">
+
+        <h2>
+            Ready to analyze your understanding?
+        </h2>
+
+        <p>
+            MindGap analyzes your answer behaviour,
+            hesitation and mistakes.
+        </p>
+
+        <a href="/subjects">
+
+            <button>
+                Start Concept Analysis
+            </button>
+
+        </a>
+
+    </div>
+
+
+    <!-- CONCEPT ANALYSIS RESULTS -->
+
+    {% if analysis %}
+
+    <div class="concept-analysis">
+
+        <h2>
+            Your Concept Gap Analysis
+        </h2>
+
+        <p class="analysis-subtitle">
+            MindGap analyzed your hesitation,
+            mistakes and answer changes.
+        </p>
+
+
+        {% for item in analysis %}
+
+        <div class="concept-result">
+
+
+            <div class="concept-info">
+
+                <h3>
+                    {{ item.concept }}
+                </h3>
+
+
+                <span class="level {{ item.level|lower }}">
+
+                    {{ item.level }} Confusion
+
+                </span>
+
+            </div>
+
+
+            <div class="score-section">
+
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill {{ item.level|lower }}"
+                        style="width: {{ item.score }}%">
+                    </div>
+
+                </div>
+
+
+                <span>
+                    {{ item.score }}%
+                </span>
+
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+    {% if improvement_data %}
+
+<div class="concept-analysis">
+
+    <h2>
+        Learning Improvement Analysis
+    </h2>
+
+    <p class="analysis-subtitle">
+        MindGap compared your current attempt
+        with your previous attempt.
+    </p>
+
+
+    {% for item in improvement_data %}
+
+    <div class="improvement-card">
+
+        <div>
+
+            <h3>
+                {{ item.concept }}
+            </h3>
+
+            <p>
+                Previous Confusion:
+                {{ item.previous_score }}%
+            </p>
+
+            <p>
+                Current Confusion:
+                {{ item.current_score }}%
+            </p>
+
+        </div>
+
+
+        <div class="improvement-status
+                    {{ item.status|lower|replace(' ', '-') }}">
+
+            {% if item.status == "Improved" %}
+
+                ↓ {{ item.difference }}%
+                Improved
+
+            {% elif item.status == "Needs Attention" %}
+
+                ↑ {{ item.difference }}%
+                Needs Attention
+
+            {% else %}
+
+                No Change
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+{% if main_gap %}
+
+<div class="mindgap-insight">
+
+    <span class="insight-label">
+        MINDGAP INSIGHT
+    </span>
+
+    <h2>
+        Your main concept gap is
+        {{ main_gap.concept }}
+    </h2>
+
+    {% if main_gap.score <= 60 %}
+
+    <p>
+        Moderate confusion was detected in this concept.
+        Your response behaviour shows hesitation,
+        answer changes or mistakes.
+    </p>
+
+    {% else %}
+
+    <p>
+        High confusion was detected in this concept.
+        You should revise it before moving to
+        advanced topics.
+    </p>
+
+    {% endif %}
+
+
+    <div class="recommendation">
+
+        <strong>
+            Recommended Practice
+        </strong>
+
+        <p>
+            Practice 5 questions related to
+            {{ main_gap.concept }}.
+        </p>
+
+    </div>
+
+</div>
+
+
+{% elif slight_hesitation %}
+
+
+<div class="mindgap-insight">
+
+    <span class="insight-label">
+        MINDGAP INSIGHT
+    </span>
+
+    <h2>
+        No major concept gap detected 🎉
+    </h2>
+
+    <p>
+        You show good understanding across most concepts.
+        Slight hesitation was detected in
+        {{ slight_hesitation.concept }}.
+    </p>
+
+
+    <div class="recommendation">
+
+        <strong>
+            Recommended Practice
+        </strong>
+
+        <p>
+            Try 3 advanced questions related to
+            {{ slight_hesitation.concept }}.
+        </p>
+
+    </div>
+
+</div>
+
+
+{% elif analysis %}
+
+
+<div class="mindgap-insight">
+
+    <span class="insight-label">
+        MINDGAP INSIGHT
+    </span>
+
+    <h2>
+        Excellent concept clarity 🎉
+    </h2>
+
+    <p>
+        No major confusion or hesitation was detected
+        in your latest analysis.
+    </p>
+
+    <div class="recommendation">
+
+        <strong>
+            Next Challenge
+        </strong>
+
+        <p>
+            You are ready to attempt advanced
+            concept-level questions.
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+{% if analysis %}
+<div class="chart-section">
+
+    <div class="chart-card">
+
+        <h2>Strong vs Concept Gaps</h2>
+
+        <canvas id="pieChart"></canvas>
+
+    </div>
+
+    <div class="chart-card">
+
+        <h2>Concept Confusion</h2>
+
+        <canvas id="barChart"></canvas>
+
+    </div>
+   
+
+</div>
+ {% endif %}
+
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% if analysis %}
+<script>
+
+const concepts = [
+{% for item in analysis %}
+"{{ item.concept }}",
+{% endfor %}
+];
+
+const scores = [
+{% for item in analysis %}
+{{ item.score }},
+{% endfor %}
+];
+
+const strong = {{ strong_concepts }};
+const weak = {{ concept_gaps }};
+
+new Chart(
+document.getElementById("pieChart"),
+{
+type:"pie",
+
+data:{
+labels:[
+"Strong",
+"Weak"
+],
+
+datasets:[{
+
+data:[
+strong,
+weak
+]
+
+}]
+}
+}
+);
+
+new Chart(
+document.getElementById("barChart"),
+{
+type:"bar",
+
+data:{
+
+labels:concepts,
+
+datasets:[{
+
+label:"Confusion %",
+
+data:scores
+
+}]
+
+}
+}
+);
+
+</script>
+{% endif %}
+
+<script>
+
+const toggle=document.getElementById("theme-toggle");
+
+if(localStorage.getItem("theme")==="light"){
+
+    document.body.classList.add("light-mode");
+
+    toggle.innerHTML="☀️";
+
+}
+
+toggle.onclick=function(){
+
+    document.body.classList.toggle("light-mode");
+
+    if(document.body.classList.contains("light-mode")){
+
+        localStorage.setItem("theme","light");
+
+        toggle.innerHTML="☀️";
+
+    }
+
+    else{
+
+        localStorage.setItem("theme","dark");
+
+        toggle.innerHTML="🌙";
+
+    }
+
+}
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MindGap Teacher Dashboard</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css?v=6">
+
+</head>
+
+<body>
+
+<nav>
+
+    <a href="/teacher-dashboard"
+   class="nav-logo">
+
+    Mind<span>Gap</span>
+
+</a>
+
+    <span class="teacher-mode">
+        Teacher Intelligence
+    </span>
+
+    <button id="theme-toggle" class="theme-btn">
+    🌙
+</button>
+
+    <a href="/teacher-logout">
+        Logout
+    </a>
+
+</nav>
+
+
+<div class="dashboard">
+
+
+    <h1>
+        Hello {{ teacher_name }} 👋
+    </h1>
+
+    <p class="subtitle">
+        Class-level concept intelligence dashboard.
+    </p>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>
+                Students Analyzed
+            </h3>
+
+            <h2>
+                {{ analyzed_students }}
+            </h2>
+
+            <p>
+                Latest student attempts
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                Average Understanding
+            </h3>
+
+            <h2>
+                {{ average_understanding }}%
+            </h2>
+
+            <p>
+                Class understanding score
+            </p>
+
+        </div>
+
+
+        <div class="card warning">
+
+            <h3>
+                Critical Concepts
+            </h3>
+
+            <h2>
+                {{ critical_concepts }}
+            </h2>
+
+            <p>
+                High confusion concepts
+            </p>
+
+        </div>
+
+
+    </div>
+    <div class="cards">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <h2>{{ total_students }}</h2>
+        <p>Registered Students</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Subjects</h3>
+        <h2>{{ total_subjects }}</h2>
+        <p>Available Subjects</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Topics</h3>
+        <h2>{{ total_topics }}</h2>
+        <p>Topics Created</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Questions</h3>
+        <h2>{{ total_questions }}</h2>
+        <p>Question Bank</p>
+    </div>
+
+</div>
+
+
+    {% if concept_heatmap %}
+ <div class="concept-analysis">
+
+    <h2>🏆 Top Performers</h2>
+
+    <p class="analysis-subtitle">
+        Students with the highest understanding score.
+    </p>
+
+    {% if leaderboard %}
+
+        {% for student in leaderboard %}
+
+        <div class="student-row">
+
+            <div>
+                <h3>#{{ loop.index }} {{ student.name }}</h3>
+            </div>
+
+            <div class="student-score">
+                {{ student.score }}%
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="analysis-subtitle">
+            No leaderboard data available.
+        </p>
+
+    {% endif %}
+
+</div>
+
+    <div class="concept-analysis">
+
+
+        <h2>
+            Class Concept Heatmap
+        </h2>
+
+
+        <p class="analysis-subtitle">
+
+            Concept confusion calculated from
+            latest student attempts.
+
+        </p>
+
+
+        {% for item in concept_heatmap %}
+
+
+        <div class="concept-result">
+
+
+            <div class="concept-info">
+
+                <h3>
+                    {{ item.concept }}
+                </h3>
+
+
+                <span
+                    class="level {{ item.level|lower }}">
+
+                    {{ item.level }}
+                    Class Confusion
+
+                </span>
+
+            </div>
+
+
+            <div class="score-section">
+
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill
+                        {{ item.level|lower }}"
+
+                        style="width:
+                        {{ item.score }}%">
+
+                    </div>
+
+                </div>
+
+
+                <span>
+                    {{ item.score }}%
+                </span>
+
+
+            </div>
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+    {% endif %}
+
+
+    {% if teacher_insight %}
+
+
+    <div class="mindgap-insight">
+
+
+        <span class="insight-label">
+
+            TEACHER INTELLIGENCE
+
+        </span>
+
+
+        <h2>
+
+            Highest class confusion:
+            {{ teacher_insight.concept }}
+
+        </h2>
+
+
+        {% if teacher_insight.score > 60 %}
+
+
+        <p>
+
+            A high confusion pattern was detected
+            across the class in this concept.
+
+        </p>
+
+
+        <div class="recommendation">
+
+            <strong>
+                Recommended Teaching Action
+            </strong>
+
+            <p>
+
+                Revise {{ teacher_insight.concept }}
+                before moving to advanced topics.
+
+            </p>
+
+        </div>
+
+
+        {% elif teacher_insight.score > 30 %}
+
+
+        <p>
+
+            Moderate class hesitation was detected
+            in {{ teacher_insight.concept }}.
+
+        </p>
+
+
+        <div class="recommendation">
+
+            <strong>
+                Recommended Teaching Action
+            </strong>
+
+            <p>
+
+                Give a short concept recap and
+                5 prediction-based questions.
+
+            </p>
+
+        </div>
+
+
+        {% else %}
+
+
+        <p>
+
+            No major class-wide concept gap
+            was detected.
+
+        </p>
+
+
+        <div class="recommendation">
+
+            <strong>
+                Recommended Teaching Action
+            </strong>
+
+            <p>
+
+                Continue with advanced
+                concept-level practice.
+
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+    {% endif %}
+
+
+    <div class="concept-analysis">
+
+
+        <h2>
+            Student Performance
+        </h2>
+
+
+        <p class="analysis-subtitle">
+
+            Latest understanding score
+            for each analyzed student.
+
+        </p>
+
+
+        {% if student_results %}
+
+
+        {% for student in student_results %}
+
+
+        <div class="student-row">
+
+
+            <div>
+
+                <h3>
+    <a
+        href="/teacher/student/{{ student.id }}"
+        class="student-link">
+
+        {{ student.name }}
+
+    </a>
+</h3>
+
+                <p>
+                    {{ student.email }}
+                </p>
+
+            </div>
+
+
+            <div class="student-score">
+
+                {{ student.score }}%
+
+            </div>
+
+
+            <span
+                class="student-status
+                {{ student.status|lower|replace(' ', '-') }}">
+
+                {{ student.status }}
+
+            </span>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+        {% else %}
+
+
+        <p class="analysis-subtitle">
+
+            No students have completed
+            an analysis yet.
+
+        </p>
+
+
+        {% endif %}
+        <a href="/teacher/subjects">
+
+    <button class="manage-content-btn">
+        Manage Subjects & Questions
+    </button>
+
+</a>
+
+
+    </div>
+
+
+</div>
+
+<script>
+
+const toggle=document.getElementById("theme-toggle");
+
+if(localStorage.getItem("theme")==="light"){
+
+    document.body.classList.add("light-mode");
+
+    toggle.innerHTML="☀️";
+
+}
+
+toggle.onclick=function(){
+
+    document.body.classList.toggle("light-mode");
+
+    if(document.body.classList.contains("light-mode")){
+
+        localStorage.setItem("theme","light");
+
+        toggle.innerHTML="☀️";
+
+    }
+
+    else{
+
+        localStorage.setItem("theme","dark");
+
+        toggle.innerHTML="🌙";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

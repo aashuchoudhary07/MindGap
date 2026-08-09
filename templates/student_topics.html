@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ subject[1] }}</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css?v=11">
+
+</head>
+
+<body>
+
+<nav>
+
+    <a href="/subjects"
+       class="nav-logo">
+
+        Mind<span>Gap</span>
+
+    </a>
+
+    <button id="theme-toggle" class="theme-btn">
+    🌙
+</button>
+
+    <span class="teacher-mode">
+        {{ subject[1] }}
+    </span>
+
+    <a href="/subjects">
+        Subjects
+    </a>
+
+</nav>
+
+
+<div class="dashboard">
+
+    <h1>
+        Choose a Concept
+    </h1>
+
+    <p class="subtitle">
+        MindGap will analyze your behaviour
+        for the selected concept.
+    </p>
+
+
+    <div class="subject-grid">
+
+        {% for topic in topics %}
+
+        {% if topic[2] > 0 %}
+
+        <a
+            href="/quiz/{{ topic[0] }}"
+            class="subject-card">
+
+            <span class="subject-icon">
+                C
+            </span>
+
+            <h2>
+                {{ topic[1] }}
+            </h2>
+
+            <p>
+                {{ topic[2] }} analysis questions
+            </p>
+
+        </a>
+
+        {% else %}
+
+        <div class="subject-card disabled-card">
+
+            <span class="subject-icon">
+                C
+            </span>
+
+            <h2>
+                {{ topic[1] }}
+            </h2>
+
+            <p>
+                Questions not available yet
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+
+const toggle=document.getElementById("theme-toggle");
+
+if(localStorage.getItem("theme")==="light"){
+
+    document.body.classList.add("light-mode");
+
+    toggle.innerHTML="☀️";
+
+}
+
+toggle.onclick=function(){
+
+    document.body.classList.toggle("light-mode");
+
+    if(document.body.classList.contains("light-mode")){
+
+        localStorage.setItem("theme","light");
+
+        toggle.innerHTML="☀️";
+
+    }
+
+    else{
+
+        localStorage.setItem("theme","dark");
+
+        toggle.innerHTML="🌙";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

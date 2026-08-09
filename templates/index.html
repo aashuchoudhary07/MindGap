@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MindGap AI</title>
+
+    <link
+    rel="stylesheet"
+    href="/static/style.css?v=8">
+</head>
+
+
+<body>
+
+    <nav>
+        <button id="theme-toggle" class="theme-btn">
+    🌙
+</button>
+    </nav>
+
+    <div class="login-container">
+
+        <div class="logo">
+
+            Mind<span>Gap</span>
+
+        </div>
+
+        <p class="tagline">
+
+            Discover what you don't understand.
+
+        </p>
+
+        <div class="role-switch">
+
+    <button
+        type="button"
+        class="role-btn active"
+        onclick="showStudentLogin()">
+
+        Student
+
+    </button>
+
+    <button
+        type="button"
+        class="role-btn"
+        onclick="showTeacherLogin()">
+
+        Teacher
+
+    </button>
+
+</div>
+<div
+    id="studentOptions"
+    class="student-options">
+
+    <button
+        type="button"
+        class="student-option active"
+        onclick="showLogin()">
+
+        Login
+
+    </button>
+
+    <button
+        type="button"
+        class="student-option"
+        onclick="showRegister()">
+
+        Register
+
+    </button>
+
+</div>
+
+        <form
+            id="studentForm"
+            action="/login"
+            method="POST">
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter Email"
+                required
+            >
+
+            <div class="password-wrap">
+
+            <input
+                type="password"
+                name="password"
+                id="student-password"
+                placeholder="Enter Password"
+                required>
+
+            <button
+                type="button"
+                class="password-toggle"
+                onclick="togglePassword('student-password', this)">
+
+                👁
+
+            </button>
+
+</div>
+
+            <button type="submit" class="login-submit">
+                <span class="button-text">
+                   Analyze My Learning
+                </span>
+
+             <span class="button-loader"></span>
+            </button>
+
+        </form>
+        <form
+    id="registerForm"
+    action="/register"
+    method="POST"
+    style="display: none;">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Enter Your Name"
+        required>
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Enter Email"
+        required>
+
+    <div class="password-wrap">
+
+    <input
+        type="password"
+        name="password"
+        id="register-password"
+        placeholder="Create Password"
+        required>
+
+    <button
+        type="button"
+        class="password-toggle"
+        onclick="togglePassword('register-password', this)">
+
+        👁
+
+    </button>
+
+</div>
+
+    <button type="submit">
+        Create Student Account
+    </button>
+
+</form>
+{% if register_error %}
+
+<p class="login-error">
+
+    {{ register_error }}
+
+</p>
+
+{% endif %}
+        <form
+    id="teacherForm"
+    action="/teacher-login"
+    method="POST"
+    style="display: none;">
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Teacher Email"
+        required>
+
+    <input
+        type="password"
+        name="password"
+        placeholder="Teacher Password"
+        required>
+
+    <button type="submit">
+
+        Open Teacher Dashboard
+
+    </button>
+
+</form>
+
+
+        <p class="ai-text">
+
+            AI Powered Concept Gap Detection
+
+        </p>
+
+    </div>
+<script>
+
+const studentForm =
+    document.getElementById("studentForm");
+
+const registerForm =
+    document.getElementById("registerForm");
+
+const teacherForm =
+    document.getElementById("teacherForm");
+
+const studentOptions =
+    document.getElementById("studentOptions");
+
+
+function showStudentLogin() {
+
+    studentOptions.style.display = "flex";
+
+    studentForm.style.display = "flex";
+
+    registerForm.style.display = "none";
+
+    teacherForm.style.display = "none";
+
+    let buttons =
+        document.querySelectorAll(".role-btn");
+
+    buttons[0].classList.add("active");
+
+    buttons[1].classList.remove("active");
+
+    document
+    .querySelector(".role-switch")
+    .setAttribute("data-active", "student");
+
+}
+
+
+function showTeacherLogin() {
+
+    studentOptions.style.display = "none";
+
+    studentForm.style.display = "none";
+
+    registerForm.style.display = "none";
+
+    teacherForm.style.display = "flex";
+
+    let buttons =
+        document.querySelectorAll(".role-btn");
+
+    buttons[0].classList.remove("active");
+
+    buttons[1].classList.add("active");
+
+    document
+    .querySelector(".role-switch")
+    .setAttribute("data-active", "teacher");
+
+}
+
+function animateForm(form) {
+
+    form.classList.remove("form-slide-in");
+
+    void form.offsetWidth;
+
+    form.classList.add("form-slide-in");
+}
+
+
+function showLogin() {
+
+    studentForm.style.display = "flex";
+    registerForm.style.display = "none";
+
+    animateForm(studentForm);
+
+    let buttons =
+        document.querySelectorAll(".student-option");
+
+    buttons[0].classList.add("active");
+    buttons[1].classList.remove("active");
+
+    document
+    .querySelector(".student-options")
+    .setAttribute("data-active", "login");
+}
+
+
+function showRegister() {
+
+    studentForm.style.display = "none";
+    registerForm.style.display = "flex";
+
+    animateForm(registerForm);
+
+    let buttons =
+        document.querySelectorAll(".student-option");
+
+    buttons[0].classList.remove("active");
+    buttons[1].classList.add("active");
+
+    document
+    .querySelector(".student-options")
+    .setAttribute("data-active", "register");
+}
+
+function togglePassword(inputId, button) {
+
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+
+        input.type = "text";
+        button.textContent = "🙈";
+
+    } else {
+
+        input.type = "password";
+        button.textContent = "👁";
+
+    }
+}
+
+studentForm.addEventListener("submit", function (e) {
+
+    e.preventDefault();
+
+    const form = this;
+    const button = form.querySelector(".login-submit");
+    const text = button.querySelector(".button-text");
+
+    button.classList.add("loading");
+    text.textContent = "Analyzing...";
+
+    setTimeout(function () {
+        form.submit();
+    }, 1000);
+
+});
+
+</script>
+<script>
+
+const toggle=document.getElementById("theme-toggle");
+
+if(localStorage.getItem("theme")==="light"){
+
+    document.body.classList.add("light-mode");
+
+    toggle.innerHTML="☀️";
+
+}
+
+toggle.onclick=function(){
+
+    document.body.classList.toggle("light-mode");
+
+    if(document.body.classList.contains("light-mode")){
+
+        localStorage.setItem("theme","light");
+
+        toggle.innerHTML="☀️";
+
+    }
+
+    else{
+
+        localStorage.setItem("theme","dark");
+
+        toggle.innerHTML="🌙";
+
+    }
+
+}
+
+</script>
+</body>
+
+</html>

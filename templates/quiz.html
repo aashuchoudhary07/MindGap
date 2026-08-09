@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MindGap Analysis</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css?v=3">
+
+</head>
+
+<body>
+
+<nav>
+
+    <button id="theme-toggle" class="theme-btn">
+    🌙
+</button>
+
+    <div class="nav-logo">
+        Mind<span>Gap</span>
+    </div>
+
+    <span>Concept Analysis</span>
+
+</nav>
+
+
+<div class="quiz-container">
+
+    <div class="quiz-header">
+
+        <h1>Concept Analysis</h1>
+
+        <p>
+            Answer naturally. MindGap is analyzing
+            your understanding pattern.
+        </p>
+
+    </div>
+
+
+    {% for question in questions %}
+
+    <div class="question-card"
+         data-question="{{ question[0] }}">
+
+        <span class="question-number">
+
+            Question {{ loop.index }}
+
+        </span>
+
+        <h2>
+
+            {{ question[1] }}
+
+        </h2>
+
+
+        <label class="option">
+
+            <input type="radio"
+                   name="question{{ question[0] }}"
+                   value="A">
+
+            {{ question[2] }}
+
+        </label>
+
+
+        <label class="option">
+
+            <input type="radio"
+                   name="question{{ question[0] }}"
+                   value="B">
+
+            {{ question[3] }}
+
+        </label>
+
+
+        <label class="option">
+
+            <input type="radio"
+                   name="question{{ question[0] }}"
+                   value="C">
+
+            {{ question[4] }}
+
+        </label>
+
+
+        <label class="option">
+
+            <input type="radio"
+                   name="question{{ question[0] }}"
+                   value="D">
+
+            {{ question[5] }}
+
+        </label>
+
+    </div>
+
+    {% endfor %}
+
+
+    <button
+        class="submit-analysis"
+        onclick="submitQuiz()">
+
+        Analyze My Understanding
+
+    </button>
+
+</div>
+
+
+<script>
+
+let questionData = {};
+
+document.querySelectorAll(".question-card").forEach(card => {
+
+    let questionId = card.dataset.question;
+
+    questionData[questionId] = {
+        startTime: null,
+        endTime: null,
+        answerChanges: 0,
+        lastAnswer: null
+    };
+
+    card.querySelectorAll("input[type='radio']")
+    .forEach(option => {
+
+        option.addEventListener("change", function() {
+
+            let data = questionData[questionId];
+
+            if (data.startTime === null) {
+                data.startTime = Date.now();
+            }
+
+            if (
+                data.lastAnswer !== null &&
+                data.lastAnswer !== this.value
+            ) {
+                data.answerChanges++;
+            }
+
+            data.lastAnswer = this.value;
+
+            data.endTime = Date.now();
+        });
+
+    });
+
+});
+
+
+function submitQuiz() {
+
+    let responses = [];
+    let allAnswered = true;
+
+    document.querySelectorAll(".question-card")
+    .forEach(card => {
+
+        let questionId = card.dataset.question;
+
+        let selected = card.querySelector(
+            "input[type='radio']:checked"
+        );
+
+        if (!selected) {
+            allAnswered = false;
+            return;
+        }
+
+        let data = questionData[questionId];
+
+        let timeTaken = 0;
+
+        if (
+            data.startTime !== null &&
+            data.endTime !== null
+        ) {
+            timeTaken = (
+                data.endTime - data.startTime
+            ) / 1000;
+        }
+
+        responses.push({
+            question_id: parseInt(questionId),
+            selected_answer: selected.value,
+            time_taken: timeTaken,
+            answer_changes: data.answerChanges
+        });
+
+    });
+
+
+    if (!allAnswered) {
+
+        alert("Please answer all questions.");
+
+        return;
+    }
+
+
+    fetch("/submit-quiz", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(responses)
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if (data.status === "success") {
+
+            alert(
+                "Analysis completed successfully!"
+            );
+
+            window.location.href = "/dashboard";
+        }
+
+    });
+    const observer = new IntersectionObserver(
+
+    entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                let card = entry.target;
+
+                let questionId =
+                    card.dataset.question;
+
+                let data =
+                    questionData[questionId];
+
+                if (data.startTime === null) {
+
+                    data.startTime = Date.now();
+
+                }
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold: 0.6
+    }
+
+);
+
+
+document.querySelectorAll(".question-card")
+.forEach(card => {
+
+    observer.observe(card);
+
+});
+
+}
+
+</script>
+
+<script>
+
+const toggle=document.getElementById("theme-toggle");
+
+if(localStorage.getItem("theme")==="light"){
+
+    document.body.classList.add("light-mode");
+
+    toggle.innerHTML="☀️";
+
+}
+
+toggle.onclick=function(){
+
+    document.body.classList.toggle("light-mode");
+
+    if(document.body.classList.contains("light-mode")){
+
+        localStorage.setItem("theme","light");
+
+        toggle.innerHTML="☀️";
+
+    }
+
+    else{
+
+        localStorage.setItem("theme","dark");
+
+        toggle.innerHTML="🌙";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

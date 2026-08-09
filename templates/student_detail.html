@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Intelligence</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css?v=9">
+
+</head>
+
+<body>
+
+<nav>
+
+    <a href="/teacher-dashboard"
+       class="nav-logo">
+
+        Mind<span>Gap</span>
+
+    </a>
+    <button id="theme-toggle" class="theme-btn">
+    🌙
+</button>
+
+    <span class="teacher-mode">
+        Student Intelligence
+    </span>
+
+    <a href="/teacher-dashboard">
+        Back to Class
+    </a>
+
+</nav>
+
+
+<div class="dashboard">
+
+    <h1>
+        {{ student[1] }}
+    </h1>
+
+    <p class="subtitle">
+        {{ student[2] }}
+    </p>
+
+
+    {% if attempt_history %}
+
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>
+                Latest Understanding
+            </h3>
+
+            <h2>
+                {{ attempt_history[0].score }}%
+            </h2>
+
+            <p>
+                Latest analysis score
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                Total Attempts
+            </h3>
+
+            <h2>
+                {{ attempt_history|length }}
+            </h2>
+
+            <p>
+                Concept analyses completed
+            </p>
+
+        </div>
+
+
+        <div class="card warning">
+
+            <h3>
+                Current Concept Gaps
+            </h3>
+
+            <h2>
+                {{ attempt_history[0].concept_gaps }}
+            </h2>
+
+            <p>
+                High confusion concepts
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="concept-analysis">
+
+        <h2>
+            Latest Concept Intelligence
+        </h2>
+
+        <p class="analysis-subtitle">
+            Behaviour-based concept analysis
+            from the latest attempt.
+        </p>
+
+
+        {% for item in latest_analysis %}
+
+        <div class="concept-result">
+
+            <div class="concept-info">
+
+                <h3>
+                    {{ item.concept }}
+                </h3>
+
+                <span class="level {{ item.level|lower }}">
+
+                    {{ item.level }} Confusion
+
+                </span>
+
+            </div>
+
+
+            <div class="score-section">
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill {{ item.level|lower }}"
+                        style="width: {{ item.score }}%">
+                    </div>
+
+                </div>
+
+                <span>
+                    {{ item.score }}%
+                </span>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="concept-analysis">
+
+        <h2>
+            Attempt History
+        </h2>
+
+        <p class="analysis-subtitle">
+            Student learning performance over time.
+        </p>
+
+
+        {% for attempt in attempt_history %}
+
+        <div class="attempt-row">
+
+            <div>
+
+                <h3>
+                    Attempt #{{ attempt.attempt_id }}
+                </h3>
+
+                <p>
+                    {{ attempt.created_at }}
+                </p>
+
+            </div>
+
+            <div class="attempt-score">
+                {{ attempt.score }}%
+            </div>
+
+            {% if attempt.score >= 80 %}
+
+            <span class="student-status strong">
+                Strong
+            </span>
+
+            {% elif attempt.score >= 60 %}
+
+            <span class="student-status average">
+                Average
+            </span>
+
+            {% else %}
+
+            <span class="student-status needs-attention">
+                Needs Attention
+            </span>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+
+    <div class="analysis-box">
+
+        <h2>
+            No Analysis Available
+        </h2>
+
+        <p>
+            This student has not completed
+            a concept analysis yet.
+        </p>
+
+    </div>
+
+
+    {% endif %}
+
+</div>
+
+<script>
+
+const toggle=document.getElementById("theme-toggle");
+
+if(localStorage.getItem("theme")==="light"){
+
+    document.body.classList.add("light-mode");
+
+    toggle.innerHTML="☀️";
+
+}
+
+toggle.onclick=function(){
+
+    document.body.classList.toggle("light-mode");
+
+    if(document.body.classList.contains("light-mode")){
+
+        localStorage.setItem("theme","light");
+
+        toggle.innerHTML="☀️";
+
+    }
+
+    else{
+
+        localStorage.setItem("theme","dark");
+
+        toggle.innerHTML="🌙";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ topic[1] }}</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css?v=10">
+
+</head>
+
+<body>
+
+<nav>
+
+    <a href="/teacher/subject/{{ topic[3] }}"
+       class="nav-logo">
+
+        Mind<span>Gap</span>
+
+    </a>
+
+    <span class="teacher-mode">
+        Question Builder
+    </span>
+
+    <button id="theme-toggle" class="theme-btn">
+    🌙
+</button>
+
+    <a href="/teacher/subject/{{ topic[3] }}">
+        Back
+    </a>
+
+</nav>
+
+
+<div class="dashboard">
+
+    <h1>
+        {{ topic[1] }}
+    </h1>
+
+    <p class="subtitle">
+        {{ topic[2] }} · Concept Question Builder
+    </p>
+
+
+    <div class="question-builder">
+
+        <h2>
+            Add Analysis Question
+        </h2>
+
+
+        <form method="POST">
+
+            <textarea
+                name="question"
+                placeholder="Enter question"
+                required></textarea>
+
+
+            <div class="option-grid">
+
+                <input
+                    type="text"
+                    name="option_a"
+                    placeholder="Option A"
+                    required>
+
+                <input
+                    type="text"
+                    name="option_b"
+                    placeholder="Option B"
+                    required>
+
+                <input
+                    type="text"
+                    name="option_c"
+                    placeholder="Option C"
+                    required>
+
+                <input
+                    type="text"
+                    name="option_d"
+                    placeholder="Option D"
+                    required>
+
+            </div>
+
+
+            <select
+                name="correct_answer"
+                required>
+
+                <option value="">
+                    Select Correct Answer
+                </option>
+
+                <option value="A">
+                    Option A
+                </option>
+
+                <option value="B">
+                    Option B
+                </option>
+
+                <option value="C">
+                    Option C
+                </option>
+
+                <option value="D">
+                    Option D
+                </option>
+
+            </select>
+
+<label>
+    Question Difficulty
+</label>
+
+<select name="difficulty" required>
+
+    <option value="Easy">
+        Easy
+    </option>
+
+    <option value="Medium" selected>
+        Medium
+    </option>
+
+    <option value="Hard">
+        Hard
+    </option>
+
+</select>
+            <button type="submit">
+                Add Question
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="concept-analysis">
+
+        <h2>
+            Concept Questions
+        </h2>
+
+        <p class="analysis-subtitle">
+            {{ questions|length }} questions created.
+        </p>
+
+{% for question in questions %}
+
+<div class="question-list-item">
+
+<form
+    action="/teacher/edit-question/{{ question[0] }}"
+    method="POST"
+    class="question-edit-form">
+
+    <textarea
+        name="question"
+        required>{{ question[1] }}</textarea>
+
+    <div class="option-grid">
+
+        <input
+            type="text"
+            name="option_a"
+            value="{{ question[4] }}"
+            required>
+
+        <input
+            type="text"
+            name="option_b"
+            value="{{ question[5] }}"
+            required>
+
+        <input
+            type="text"
+            name="option_c"
+            value="{{ question[6] }}"
+            required>
+
+        <input
+            type="text"
+            name="option_d"
+            value="{{ question[7] }}"
+            required>
+
+    </div>
+
+
+    <select
+        name="correct_answer"
+        required>
+
+        <option value="A"
+        {% if question[2]=="A" %}selected{% endif %}>
+            Option A
+        </option>
+
+        <option value="B"
+        {% if question[2]=="B" %}selected{% endif %}>
+            Option B
+        </option>
+
+        <option value="C"
+        {% if question[2]=="C" %}selected{% endif %}>
+            Option C
+        </option>
+
+        <option value="D"
+        {% if question[2]=="D" %}selected{% endif %}>
+            Option D
+        </option>
+
+    </select>
+
+
+    <select
+        name="difficulty"
+        required>
+
+        <option value="Easy"
+        {% if question[3]=="Easy" %}selected{% endif %}>
+            Easy
+        </option>
+
+        <option value="Medium"
+        {% if question[3]=="Medium" %}selected{% endif %}>
+            Medium
+        </option>
+
+        <option value="Hard"
+        {% if question[3]=="Hard" %}selected{% endif %}>
+            Hard
+        </option>
+
+    </select>
+
+
+    <button
+    type="submit"
+    class="edit-btn">
+
+    💾 Save Changes
+
+</button>
+
+</form>
+
+<div class="question-actions">
+
+    <form
+        action="/teacher/delete-question/{{ question[0] }}"
+        method="POST"
+        onsubmit="return confirm('Delete this question?')">
+
+        <button
+            type="submit"
+            class="delete-btn">
+
+            🗑 Delete
+
+        </button>
+
+    </form>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+
+<script>
+
+const toggle=document.getElementById("theme-toggle");
+
+if(localStorage.getItem("theme")==="light"){
+
+    document.body.classList.add("light-mode");
+
+    toggle.innerHTML="☀️";
+
+}
+
+toggle.onclick=function(){
+
+    document.body.classList.toggle("light-mode");
+
+    if(document.body.classList.contains("light-mode")){
+
+        localStorage.setItem("theme","light");
+
+        toggle.innerHTML="☀️";
+
+    }
+
+    else{
+
+        localStorage.setItem("theme","dark");
+
+        toggle.innerHTML="🌙";
+
+    }
+
+}
+
+</script>
+
+</html>
