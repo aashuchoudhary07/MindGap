@@ -1,79 +1,138 @@
 # 🧠 MindGap AI
 
-**MindGap AI** is an AI-powered learning analysis platform designed to
-identify gaps in a student's conceptual understanding.
+### AI-Powered Concept Gap Detection & Learning Analysis Platform
+
+MindGap AI is a learning analysis platform designed to help identify **what students understand and where conceptual gaps exist**.
+
+## 🚀 Live Demo
+
+**[🌐 Open MindGap AI](https://mindgap-learning.onrender.com)**
 
 ## ✨ Features
 
--   👨‍🎓 Student registration and login
--   👨‍🏫 Teacher login and dashboard
--   📚 Subject-based concept analysis
--   ❓ Concept question management
--   📊 Student performance and understanding scores
--   🌙 Dark/Light mode
--   📱 Responsive web interface
+### 👨‍🎓 Student
+
+* Student registration and login
+* Concept-based learning analysis
+* Understanding score
+* Performance tracking
+* Concept gap identification
+
+### 👨‍🏫 Teacher
+
+* Teacher authentication
+* Class-level intelligence dashboard
+* Student performance overview
+* Concept confusion analysis
+* Subject and question management
+
+### 🎨 User Experience
+
+* Modern responsive interface
+* Dark / Light mode
+* Animated Student / Teacher switch
+* Animated Login / Register switch
+* Password visibility toggle
+* Login loading animation
+* Interactive input and button effects
 
 ## 🛠️ Tech Stack
 
--   **Frontend:** HTML5, CSS3, JavaScript
--   **Backend:** Python, Flask, Jinja2
--   **Database:** SQLite
--   **Deployment:** GitHub + Render
+| Technology | Purpose             |
+| ---------- | ------------------- |
+| Python     | Backend programming |
+| Flask      | Web framework       |
+| SQLite     | Database            |
+| HTML5      | Page structure      |
+| CSS3       | UI & animations     |
+| JavaScript | Interactions        |
+| Jinja2     | Dynamic templates   |
+| GitHub     | Source control      |
+| Render     | Deployment          |
+
+## 📸 Screenshots
+
+### 🔐 Login Interface
+
+*Add your MindGap login screenshot here.*
+
+### 👨‍🎓 Student Dashboard
+
+*Add your student dashboard screenshot here.*
+
+### 👨‍🏫 Teacher Dashboard
+
+*Add your teacher dashboard screenshot here.*
 
 ## 📁 Project Structure
 
-``` text
+```text
 MindGap/
 ├── app.py
 ├── database.db
 ├── requirements.txt
 ├── static/
+│   └── style.css
 └── templates/
+    ├── index.html
+    └── ...
 ```
 
-## 🚀 Run Locally
+## ⚙️ Run Locally
 
-``` bash
+```bash
 git clone https://github.com/aashuchoudhary07/MindGap.git
 cd MindGap
+
 python -m venv venv
 venv\Scripts\activate
+
 pip install -r requirements.txt
+
 python app.py
 ```
 
-## 🌐 Render Deployment
+Then open the local Flask address shown in the terminal.
+
+## 🌐 Deployment
+
+MindGap is deployed as a Python Web Service on Render.
 
 **Build Command**
 
-``` bash
+```bash
 pip install -r requirements.txt
 ```
 
 **Start Command**
 
-``` bash
+```bash
 gunicorn app:app
 ```
 
-## 🎯 Project Goal
+## 🎯 Project Objective
 
-MindGap focuses on understanding **which concepts a student understands
-and where conceptual gaps may exist**, helping make learning analysis
-more meaningful.
+MindGap focuses on identifying **conceptual understanding gaps**, helping students understand their weak areas and giving teachers class-level insight into concepts that may require additional attention.
 
 ## 🔮 Future Improvements
 
--   AI-generated concept questions
--   Personalized learning recommendations
--   Progress charts and analytics
--   Detailed teacher reports
--   Production-grade persistent database
--   Custom domain and improved mobile experience
+* AI-generated concept questions
+* Personalized learning recommendations
+* Advanced progress visualization
+* Detailed teacher reports
+* Production-grade persistent database
+* Email notifications
+* Custom domain
+* Improved mobile experience
 
 ## 👨‍💻 Author
 
-**Aashu Choudhary**\
+**Aashu Choudhary**
+
 B.Tech CSE Student
 
-⭐ If you like the project, consider starring the repository!
+---
+
+⭐ If you find MindGap useful, consider starring the repository.
+
+**🌐 Live Demo:** https://mindgap-learning.onrender.com
