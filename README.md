@@ -52,17 +52,23 @@ MindGap AI is a learning analysis platform designed to help identify **what stud
 
 ## 📸 Screenshots
 
-### 🔐 Login Interface
+### 🔐 Login & Authentication
 
-*Add your MindGap login screenshot here.*
+<p align="center">
+  <img src="screenshots/login.png" alt="MindGap Login" width="850">
+</p>
 
 ### 👨‍🎓 Student Dashboard
 
-*Add your student dashboard screenshot here.*
+<p align="center">
+  <img src="screenshots/student-dashboard.png" alt="MindGap Student Dashboard" width="850">
+</p>
 
-### 👨‍🏫 Teacher Dashboard
+### 👨‍🏫 Teacher Intelligence Dashboard
 
-*Add your teacher dashboard screenshot here.*
+<p align="center">
+  <img src="screenshots/teacher-dashboard.png" alt="MindGap Teacher Dashboard" width="850">
+</p>
 
 ## 📁 Project Structure
 
